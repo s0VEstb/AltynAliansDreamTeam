@@ -1,0 +1,219 @@
+{
+  "golden_path": "data/manual/golden_test.jsonl",
+  "golden_count": 57,
+  "model_version": "contour1-v1",
+  "cv_summary": {
+    "relevance": {
+      "winner": "hybrid_linear(C=1.5)",
+      "f1": 0.858,
+      "fpr": 0.0986,
+      "tau": 0.66
+    },
+    "categories": {
+      "winners": {
+        "economic": "hybrid_linear(a=2.0)",
+        "political": "hybrid_linear(a=2.0)",
+        "technological": "hybrid_linear(a=2.0)",
+        "natural": "hybrid_linear(a=2.0)",
+        "social": "hybrid_linear(a=2.0)"
+      },
+      "cv_mae": {
+        "economic": 0.4561,
+        "political": 0.3806,
+        "technological": 0.4195,
+        "natural": 0.2815,
+        "social": 0.2978
+      }
+    },
+    "impact": {
+      "sign_winner": "hybrid_linear",
+      "mag_winner": "hybrid_linear",
+      "sign_macro_f1": 0.8708,
+      "cv_mae": 0.9115,
+      "cv_spearman": 0.7722
+    },
+    "departments": {
+      "tau": 0.275,
+      "cv_micro_f1": 0.854,
+      "winners": {
+        "mine": "hybrid_linear",
+        "zif": "hybrid_linear",
+        "energy_hpp": "hybrid_linear",
+        "assets_maint": "hybrid_linear",
+        "geotech": "hybrid_linear",
+        "capex": "hybrid_linear",
+        "procurement_logistics": "hybrid_linear",
+        "finance": "hybrid_linear",
+        "hr": "hybrid_linear",
+        "ohs": "hybrid_linear",
+        "ecology": "hybrid_linear",
+        "gr_pr": "hybrid_linear",
+        "security": "hybrid_linear",
+        "it_asu": "hybrid_linear",
+        "data_analytics": "hybrid_linear",
+        "medical": "hybrid_linear",
+        "camp_admin": "hybrid_linear",
+        "executive": "hybrid_linear"
+      }
+    }
+  },
+  "contour1": {
+    "noise_filter": {
+      "f1": 0.878,
+      "precision": 0.8571,
+      "recall": 0.9,
+      "fpr": 0.0811,
+      "roc_auc": 0.9649,
+      "confusion_matrix": {
+        "tp": 18,
+        "fp": 3,
+        "tn": 34,
+        "fn": 2
+      }
+    },
+    "tone": {
+      "macro_f1": 0.8677,
+      "accuracy": 0.8947
+    },
+    "impact": {
+      "mae": 0.3909,
+      "rmse": 0.7903,
+      "spearman": 0.8172
+    },
+    "impact_relevant_only": {
+      "count": 20,
+      "mae": 0.7975,
+      "rmse": 1.0464,
+      "spearman": 0.8746
+    },
+    "categories": {
+      "mae_avg": 0.2234,
+      "by_category_mae": {
+        "economic": 0.2844,
+        "political": 0.2556,
+        "technological": 0.2182,
+        "natural": 0.1721,
+        "social": 0.1868
+      }
+    },
+    "departments": {
+      "micro_f1": 0.6731,
+      "macro_f1": 0.3919,
+      "subset_accuracy": 0.6667,
+      "avg_true_depts": 0.86,
+      "avg_pred_depts": 0.96
+    },
+    "latency_ms_per_item": 89.85
+  },
+  "contour1_pure_ml": {
+    "noise_filter": {
+      "f1": 0.8571,
+      "precision": 0.8182,
+      "recall": 0.9,
+      "fpr": 0.1081,
+      "roc_auc": 0.9649,
+      "confusion_matrix": {
+        "tp": 18,
+        "fp": 4,
+        "tn": 33,
+        "fn": 2
+      }
+    },
+    "tone": {
+      "macro_f1": 0.7843,
+      "accuracy": 0.8421
+    },
+    "impact": {
+      "mae": 0.5796,
+      "rmse": 1.2792,
+      "spearman": 0.5726
+    },
+    "impact_relevant_only": {
+      "count": 20,
+      "mae": 1.1925,
+      "rmse": 1.8893,
+      "spearman": 0.5582
+    },
+    "categories": {
+      "mae_avg": 0.2489,
+      "by_category_mae": {
+        "economic": 0.3074,
+        "political": 0.2665,
+        "technological": 0.2861,
+        "natural": 0.1896,
+        "social": 0.1951
+      }
+    },
+    "departments": {
+      "micro_f1": 0.6604,
+      "macro_f1": 0.3704,
+      "subset_accuracy": 0.6491,
+      "avg_true_depts": 0.86,
+      "avg_pred_depts": 1.0
+    }
+  },
+  "tfidf_baseline": {
+    "noise_filter": {
+      "f1": 0.8,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 0.1081,
+      "roc_auc": 0.9419,
+      "confusion_matrix": {
+        "tp": 16,
+        "fp": 4,
+        "tn": 33,
+        "fn": 4
+      }
+    },
+    "tone": {
+      "macro_f1": 0.6401,
+      "accuracy": 0.7719
+    },
+    "impact": {
+      "mae": 0.6471,
+      "rmse": 1.1806,
+      "spearman": 0.2532
+    },
+    "impact_relevant_only": {
+      "count": 20,
+      "mae": 1.6411,
+      "rmse": 1.9014,
+      "spearman": 0.3796
+    },
+    "categories": {
+      "mae_avg": 0.2869,
+      "by_category_mae": {
+        "economic": 0.4257,
+        "political": 0.2918,
+        "technological": 0.3283,
+        "natural": 0.1319,
+        "social": 0.2568
+      }
+    },
+    "departments": {
+      "micro_f1": 0.4225,
+      "macro_f1": 0.1117,
+      "subset_accuracy": 0.6842,
+      "avg_true_depts": 0.86,
+      "avg_pred_depts": 0.39
+    },
+    "latency_ms_per_item": 0.17
+  },
+  "kpi_targets": {
+    "noise_f1_min": 0.9,
+    "noise_fpr_max": 0.05,
+    "tone_macro_f1_min": 0.85,
+    "impact_mae_max": 0.75,
+    "impact_spearman_min": 0.85,
+    "departments_micro_f1_min": 0.8
+  },
+  "kpi_passed": {
+    "noise_f1": false,
+    "noise_fpr": false,
+    "tone_macro_f1": true,
+    "impact_mae": true,
+    "impact_spearman": false,
+    "departments_micro_f1": false
+  }
+}

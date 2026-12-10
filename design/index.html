@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Индекс влияния внешней среды — ОсОО «Альянс Алтын»</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-color.svg" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    /* Strict Alliance Altyn corporate tokens only — no extra colors */
+    :root {
+      --aa-yellow: #FCB018;
+      --aa-yellow-soft: #FFECC5;
+      --aa-orange: #FF760D;
+      --aa-norma: #00948D;
+      --aa-avariya: #E22D00;
+      --aa-white: #FFFFFF;
+      --aa-bg: #F4F4F4;
+      --aa-border: #EAEAEA;
+      --aa-border-strong: #D9D9D9;
+      --aa-gray-light: #A7A7A7;
+      --aa-gray: #646464;
+      --aa-gray-dark: #333333;
+      --aa-surface-dark: #222222;
+      --aa-header-dark: #121212;
+      --aa-black: #000000;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Onest', system-ui, -apple-system, sans-serif;
+      background: var(--aa-bg);
+      color: var(--aa-black);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num {
+      font-family: 'Lato', 'Onest', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= HEADER (#121212) ================= */
+    .topbar {
+      background: var(--aa-header-dark);
+      color: var(--aa-white);
+      border-bottom: 1px solid var(--aa-surface-dark);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+    .v-sep {
+      width: 1px;
+      height: 26px;
+      background: var(--aa-gray-dark);
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--aa-white);
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--aa-gray-light);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--aa-surface-dark);
+      border: 1px solid var(--aa-gray-dark);
+      font-size: 12px;
+      color: var(--aa-white);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--aa-norma);
+      flex-shrink: 0;
+    }
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--aa-surface-dark);
+      border: 1px solid var(--aa-gray-dark);
+      color: var(--aa-white);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .toggle-btn.on {
+      border-color: var(--aa-yellow);
+    }
+    .switch-track {
+      width: 28px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--aa-gray);
+      position: relative;
+      transition: background 0.2s;
+    }
+    .toggle-btn.on .switch-track {
+      background: var(--aa-yellow);
+    }
+    .switch-knob {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--aa-white);
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s;
+    }
+    .toggle-btn.on .switch-knob {
+      transform: translateX(12px);
+      background: var(--aa-header-dark);
+    }
+
+    .period-group {
+      display: inline-flex;
+      background: var(--aa-surface-dark);
+      border: 1px solid var(--aa-gray-dark);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .period-btn {
+      border: 0;
+      background: transparent;
+      color: var(--aa-gray-light);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .period-btn.active {
+      background: var(--aa-yellow);
+      color: var(--aa-black);
+    }
+
+    /* ================= SUB-NAV TABS ================= */
+    .tab-bar-wrap {
+      background: var(--aa-white);
+      border-bottom: 1px solid var(--aa-border);
+    }
+    .tab-bar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--aa-gray);
+      padding: 14px 18px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--aa-black); }
+    .tab-btn.active {
+      color: var(--aa-black);
+      border-bottom-color: var(--aa-orange);
+    }
+    .tab-count {
+      font-family: 'Lato', 'Onest', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--aa-bg);
+      color: var(--aa-gray-dark);
+    }
+    .tab-btn.active .tab-count {
+      background: var(--aa-yellow-soft);
+      color: var(--aa-black);
+    }
+    .tab-meta {
+      font-size: 12px;
+      color: var(--aa-gray);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ================= CONTAINER & SIGNATURE GRID ================= */
+    .main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 32px 48px;
+    }
+    .sector-rail {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--aa-gray);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--aa-border-strong);
+    }
+    .plus {
+      color: var(--aa-orange);
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ================= CARDS & TYPOGRAPHY ================= */
+    .card {
+      background: var(--aa-white);
+      border: 1px solid var(--aa-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      position: relative;
+    }
+    .card-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--aa-gray);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--aa-black);
+    }
+
+    /* Official Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-norma { background: rgba(0, 148, 141, 0.12); color: var(--aa-norma); }
+    .badge-avariya { background: rgba(226, 45, 0, 0.12); color: var(--aa-avariya); }
+    .badge-warn { background: var(--aa-yellow-soft); color: var(--aa-black); }
+    .badge-dark { background: var(--aa-surface-dark); color: var(--aa-white); }
+    .badge-muted { background: var(--aa-bg); color: var(--aa-gray-dark); }
+
+    /* Tail-Risk Guard Banner */
+    .tail-banner {
+      background: var(--aa-white);
+      border: 1px solid var(--aa-avariya);
+      border-left: 5px solid var(--aa-avariya);
+      border-radius: 12px;
+      padding: 11px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tail-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      font-size: 13px;
+    }
+    .tail-pill {
+      background: var(--aa-avariya);
+      color: var(--aa-white);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ================= TAB 1: SUMMARY ================= */
+    .macro-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .macro-card {
+      background: var(--aa-white);
+      border: 1px solid var(--aa-border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .macro-card.alert {
+      border-color: var(--aa-orange);
+    }
+    .macro-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--aa-gray);
+    }
+    .macro-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--aa-black);
+      line-height: 1.15;
+    }
+    .macro-sub {
+      font-size: 12px;
+      color: var(--aa-gray);
+    }
+    .c-norma { color: var(--aa-norma); font-weight: 600; }
+    .c-avariya { color: var(--aa-avariya); font-weight: 600; }
+    .c-orange { color: var(--aa-orange); font-weight: 600; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr 330px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Index Hero */
+    .index-hero-num {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--aa-avariya);
+      margin: 6px 0 12px;
+    }
+    .scale-bar {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--aa-avariya) 0%, var(--aa-orange) 28%, var(--aa-yellow) 50%, var(--aa-norma) 100%);
+      margin: 8px 0 6px;
+    }
+    .scale-marker {
+      position: absolute;
+      top: -5px;
+      left: 34%;
+      width: 4px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--aa-black);
+    }
+    .scale-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--aa-gray);
+    }
+    .index-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--aa-border);
+    }
+    .stat-mini span {
+      display: block;
+      font-size: 11px;
+      color: var(--aa-gray);
+    }
+    .stat-mini strong {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--aa-black);
+    }
+    .guard-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--aa-bg);
+      font-size: 12px;
+      color: var(--aa-gray-dark);
+      border-left: 3px solid var(--aa-orange);
+    }
+
+    /* Decomposition Waterfall */
+    .wf-list {
+      margin-top: 10px;
+      border-top: 1px solid var(--aa-border);
+      padding-top: 12px;
+    }
+    .wf-row {
+      display: grid;
+      grid-template-columns: 1fr 110px 54px;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--aa-bg);
+      font-size: 13px;
+    }
+    .wf-row:last-child { border-bottom: none; }
+    .wf-row.total {
+      border-top: 1px solid var(--aa-border-strong);
+      margin-top: 4px;
+      padding-top: 9px;
+      font-weight: 600;
+    }
+    .wf-track {
+      height: 8px;
+      background: var(--aa-bg);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .wf-fill-neg { height: 100%; background: var(--aa-avariya); border-radius: 4px; }
+    .wf-fill-pos { height: 100%; background: var(--aa-norma); border-radius: 4px; }
+    .wf-fill-muted { height: 100%; background: var(--aa-gray-light); border-radius: 4px; }
+    .wf-val { text-align: right; font-weight: 700; }
+
+    /* Category Summary */
+    .cat-item { margin-bottom: 12px; }
+    .cat-item:last-of-type { margin-bottom: 0; }
+    .cat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .cat-meta { font-size: 11px; color: var(--aa-gray); margin-left: 6px; }
+    .cat-track {
+      height: 8px;
+      background: var(--aa-bg);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .cat-bar { height: 100%; border-radius: 4px; background: var(--aa-yellow); }
+    .cat-bar.hi { background: var(--aa-avariya); }
+    .cat-bar.med { background: var(--aa-orange); }
+
+    /* ================= TAB 2: EVENT FEED ================= */
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .input-ctrl {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--aa-border-strong);
+      background: var(--aa-white);
+      color: var(--aa-black);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .input-ctrl:focus { border-color: var(--aa-yellow); }
+
+    .event-item {
+      background: var(--aa-white);
+      border: 1px solid var(--aa-border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 10px;
+    }
+    .event-item.crit {
+      border-left: 4px solid var(--aa-avariya);
+    }
+    .event-item.pos {
+      border-left: 4px solid var(--aa-norma);
+    }
+    .event-item.med {
+      border-left: 4px solid var(--aa-yellow);
+    }
+    .ev-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .ev-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--aa-black);
+      line-height: 1.3;
+    }
+    .ev-sub {
+      font-size: 12px;
+      color: var(--aa-gray);
+      margin-top: 3px;
+    }
+    .ev-expl {
+      font-size: 13px;
+      color: var(--aa-gray-dark);
+      margin-bottom: 10px;
+    }
+    .ev-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag-dept {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--aa-surface-dark);
+      color: var(--aa-white);
+    }
+    .tag-cat {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--aa-bg);
+      color: var(--aa-gray-dark);
+    }
+    .tag-cat.hi { background: rgba(226, 45, 0, 0.12); color: var(--aa-avariya); }
+    .tag-cat.mid { background: var(--aa-yellow-soft); color: var(--aa-black); }
+    .tag-cat.pos { background: rgba(0, 148, 141, 0.12); color: var(--aa-norma); }
+
+    @media (max-width: 1120px) {
+      .macro-strip { grid-template-columns: repeat(2, 1fr); }
+      .summary-grid { grid-template-columns: 1fr; }
+      .filters-bar { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== TOPBAR ==================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <img src="assets/logo-color-white.svg" alt="Альянс Алтын" class="brand-logo" />
+      <div class="v-sep"></div>
+      <div>
+        <div class="brand-title">Радар внешней среды · Месторождение Джеруй</div>
+        <div class="brand-sub">Индекс влияния новостной повестки и макро-индикаторов · Dream Team</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="status-chip">
+        <span class="status-dot"></span>
+        <span id="coreStatusText">Автономное ядро: активно (CPU ~35 мс)</span>
+      </div>
+      <button type="button" class="toggle-btn on" id="offlineToggle" aria-pressed="true">
+        <span>Без внешних ИИ</span>
+        <span class="switch-track"><span class="switch-knob"></span></span>
+      </button>
+      <div class="period-group" id="periodGroup">
+        <button type="button" class="period-btn" data-days="7">7 дн</button>
+        <button type="button" class="period-btn" data-days="14">14 дн</button>
+        <button type="button" class="period-btn active" data-days="30">30 дн</button>
+        <button type="button" class="period-btn" data-days="60">60 дн</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== TABS BAR ==================== -->
+<div class="tab-bar-wrap">
+  <div class="tab-bar">
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="summary" role="tab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Сводка руководителя
+      </button>
+      <button type="button" class="tab-btn" data-tab="feed" role="tab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Лента событий
+        <span class="tab-count" id="feedCountBadge">8</span>
+      </button>
+    </nav>
+    <div class="tab-meta">
+      <span>Обновлено: <strong class="num">10.12.2026 09:00</strong></span>
+      <span>·</span>
+      <span>Снимок базы: <strong class="num">3 567</strong> кластеров</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN ==================== -->
+<main class="main">
+
+  <!-- ============ TAB 1: EXECUTIVE SUMMARY ============ -->
+  <section class="tab-panel active" id="panel-summary">
+    <div class="sector-rail">
+      <span><span class="plus">+</span> СЕКТОР 01-1 · КАРТИНА ДНЯ ЗА 60 СЕКУНД</span>
+      <span>ОКНО РАСЧЁТА: <strong id="periodLabel">30 ДНЕЙ</strong> · ФОРМУЛА: 65% НОВОСТИ + 35% МАКРО</span>
+      <span><span class="plus">+</span> СЕКТОР 02-1</span>
+    </div>
+
+    <div class="tail-banner">
+      <div class="tail-left">
+        <span class="tail-pill">Tail-Risk Guard активен</span>
+        <span>За последние 72 часа зафиксированы критические события уровня <strong>−4</strong> (энергодефицит КР и ограничения на перевалах Өтмөк / Тоо-Ашуу). Верхняя граница индекса ограничена нулём.</span>
+      </div>
+      <span class="badge badge-avariya">Порог алерта: |impact| ≥ 4</span>
+    </div>
+
+    <!-- 5 Macro Cards -->
+    <div class="macro-strip">
+      <div class="macro-card">
+        <div class="macro-top"><span>Золото XAU/USD</span><span class="num">Вес 0.45</span></div>
+        <div class="macro-val num">$3 743 / oz</div>
+        <div class="macro-sub"><span class="c-norma">+2.3% за 14 дн.</span> · Вклад: <strong class="num c-norma">+0.88</strong></div>
+      </div>
+      <div class="macro-card alert">
+        <div class="macro-top"><span>Энергосеть КР + Brent</span><span class="num">Вес 0.25</span></div>
+        <div class="macro-val">Лимиты сети</div>
+        <div class="macro-sub"><span class="c-avariya">ГЭС в 2028 (0%)</span> · Вклад: <strong class="num c-avariya">−0.32</strong></div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-top"><span>Курс USD/KGS (НБКР)</span><span class="num">Вес 0.15</span></div>
+        <div class="macro-val num">87.80 сом</div>
+        <div class="macro-sub"><span class="c-norma">+0.9% за 14 дн.</span> · Вклад: <strong class="num c-norma">+0.08</strong></div>
+      </div>
+      <div class="macro-card alert">
+        <div class="macro-top"><span>Погода: Джеруй / Өтмөк</span><span class="num">Вес 0.15</span></div>
+        <div class="macro-val num">−19 °C · Снег</div>
+        <div class="macro-sub"><span class="c-orange">Өтмөк: 14 мм снега</span> · Вклад: <strong class="num c-avariya">−0.16</strong></div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-top"><span>Сейсмика USGS 250 км</span><span class="num">72 ч</span></div>
+        <div class="macro-val num">M 3.9</div>
+        <div class="macro-sub">Джалал-Абад (&gt;130 км) · <span class="c-norma">Фон в норме</span></div>
+      </div>
+    </div>
+
+    <!-- Main 3-column summary -->
+    <div class="summary-grid">
+      <!-- Left: Index Hero -->
+      <div class="card">
+        <div class="card-kicker">
+          <span>Единый индекс влияния</span>
+          <span class="badge badge-warn">Требует оценки</span>
+        </div>
+        <div class="index-hero-num num">−1.60</div>
+        <div class="scale-bar"><div class="scale-marker"></div></div>
+        <div class="scale-ticks num">
+          <span>−5 Риск</span>
+          <span>0 Нейтрально</span>
+          <span>+5 Возможность</span>
+        </div>
+
+        <div class="index-stats">
+          <div class="stat-mini">
+            <span>Изменение за 24 ч</span>
+            <strong class="num c-avariya">−0.75</strong>
+          </div>
+          <div class="stat-mini">
+            <span>Компоненты</span>
+            <strong class="num">−2.08 / +0.48</strong>
+          </div>
+          <div class="stat-mini">
+            <span>Релевантных (30 дн)</span>
+            <strong class="num">142 события</strong>
+          </div>
+          <div class="stat-mini">
+            <span>Критических (|s| ≥ 4)</span>
+            <strong class="num c-avariya">3 события</strong>
+          </div>
+        </div>
+
+        <div class="guard-note">
+          <strong>Контекст энергоснабжения:</strong> малая ГЭС вводится в 2028 году (сейчас своя генерация 0%). Дефицит в сети КР и переход на резервные ДГУ имеют повышенный вес в технологической категории.
+        </div>
+      </div>
+
+      <!-- Center: History + Exact Additive Decomposition -->
+      <div class="card">
+        <div class="card-kicker">
+          <span>Динамика индекса и точная факторная декомпозиция</span>
+          <span class="num">Инвариант суммы ≤ 10⁻⁶</span>
+        </div>
+
+        <svg viewBox="0 0 620 132" width="100%" height="132" style="display:block;">
+          <line x1="30" y1="16" x2="604" y2="16" stroke="#EAEAEA" stroke-width="1"/>
+          <line x1="30" y1="66" x2="604" y2="66" stroke="#A7A7A7" stroke-width="1" stroke-dasharray="4 3"/>
+          <line x1="30" y1="116" x2="604" y2="116" stroke="#EAEAEA" stroke-width="1"/>
+          <text x="4" y="20" font-family="Lato,sans-serif" font-size="10" fill="#646464">+5</text>
+          <text x="10" y="70" font-family="Lato,sans-serif" font-size="10" fill="#000000" font-weight="700">0</text>
+          <text x="4" y="120" font-family="Lato,sans-serif" font-size="10" fill="#646464">−5</text>
+          <polyline fill="none" stroke="#000000" stroke-width="2.4"
+            points="36,56 88,52 140,46 192,50 244,41 296,48 348,60 400,58 452,72 504,76 556,79 598,82"/>
+          <!-- Event markers -->
+          <circle cx="244" cy="41" r="5" fill="#00948D" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="196" y="30" font-family="Onest,sans-serif" font-size="9.5" fill="#00948D" font-weight="600">Рост золота (+4)</text>
+          <circle cx="452" cy="72" r="5" fill="#E22D00" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="380" y="96" font-family="Onest,sans-serif" font-size="9.5" fill="#E22D00" font-weight="600">Ограничения Өтмөк (−4)</text>
+          <circle cx="598" cy="82" r="6" fill="#E22D00" stroke="#FCB018" stroke-width="2"/>
+          <text x="466" y="112" font-family="Onest,sans-serif" font-size="9.5" fill="#E22D00" font-weight="700">Энергодефицит КР (−4)</text>
+        </svg>
+
+        <div class="wf-list">
+          <div class="card-kicker" style="margin-bottom:4px;">
+            <span>Из чего сложился индекс (точный аддитивный вклад)</span>
+            <span>Новости 65% + Макро 35%</span>
+          </div>
+          <div class="wf-row">
+            <span>Ограничения мощности и энергодефицит КР до 2028 г. (3 СМИ)</span>
+            <div class="wf-track"><div class="wf-fill-neg" style="width:92%;"></div></div>
+            <span class="wf-val num c-avariya">−0.96</span>
+          </div>
+          <div class="wf-row">
+            <span>Ограничения для большегрузов на перевалах Өтмөк и Тоо-Ашуу</span>
+            <div class="wf-track"><div class="wf-fill-neg" style="width:72%;"></div></div>
+            <span class="wf-val num c-avariya">−0.74</span>
+          </div>
+          <div class="wf-row">
+            <span>Угроза санкций ЕС против банков КР и риски импорта ДТ</span>
+            <div class="wf-track"><div class="wf-fill-neg" style="width:56%;"></div></div>
+            <span class="wf-val num c-avariya">−0.58</span>
+          </div>
+          <div class="wf-row">
+            <span>Макро: рост мировой цены золота XAU/USD (+2.3% за 14 дн.)</span>
+            <div class="wf-track"><div class="wf-fill-pos" style="width:84%;"></div></div>
+            <span class="wf-val num c-norma">+0.88</span>
+          </div>
+          <div class="wf-row">
+            <span>Прочие новости (139 событий) и остальные макро-компоненты</span>
+            <div class="wf-track"><div class="wf-fill-muted" style="width:22%;"></div></div>
+            <span class="wf-val num">−0.20</span>
+          </div>
+          <div class="wf-row total">
+            <span>Итоговый индекс внешней среды I(t)</span>
+            <div></div>
+            <span class="wf-val num c-avariya">−1.60</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 5 Risk Categories -->
+      <div class="card">
+        <div class="card-kicker">
+          <span>Профиль 5 категорий риска</span>
+          <span class="num">Шкала 0..5</span>
+        </div>
+        <p style="font-size:12px; color:var(--aa-gray); margin-bottom:14px;">
+          Показывает силу воздействия по направлениям Приложения 2 (без знака) с весами и разным периодом полураспада.
+        </p>
+
+        <div class="cat-item">
+          <div class="cat-top">
+            <span><strong>Технологический</strong><span class="cat-meta">W=0.22 · T½=5 дн</span></span>
+            <strong class="num c-avariya">4.4 / 5</strong>
+          </div>
+          <div class="cat-track"><div class="cat-bar hi" style="width:88%;"></div></div>
+        </div>
+
+        <div class="cat-item">
+          <div class="cat-top">
+            <span><strong>Экономический</strong><span class="cat-meta">W=0.25 · T½=10 дн</span></span>
+            <strong class="num c-orange">3.8 / 5</strong>
+          </div>
+          <div class="cat-track"><div class="cat-bar med" style="width:76%;"></div></div>
+        </div>
+
+        <div class="cat-item">
+          <div class="cat-top">
+            <span><strong>Природный</strong><span class="cat-meta">W=0.18 · T½=2.5 дн</span></span>
+            <strong class="num c-orange">3.4 / 5</strong>
+          </div>
+          <div class="cat-track"><div class="cat-bar med" style="width:68%;"></div></div>
+        </div>
+
+        <div class="cat-item">
+          <div class="cat-top">
+            <span><strong>Политический</strong><span class="cat-meta">W=0.25 · T½=30 дн</span></span>
+            <strong class="num">2.9 / 5</strong>
+          </div>
+          <div class="cat-track"><div class="cat-bar" style="width:58%;"></div></div>
+        </div>
+
+        <div class="cat-item">
+          <div class="cat-top">
+            <span><strong>Социальный</strong><span class="cat-meta">W=0.10 · T½=14 дн</span></span>
+            <strong class="num">1.7 / 5</strong>
+          </div>
+          <div class="cat-track"><div class="cat-bar" style="width:34%;"></div></div>
+        </div>
+
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--aa-border); font-size:12px; color:var(--aa-gray);">
+          Событие силы <strong>±5</strong> имеет квадратичный вес <strong>25×</strong> относительно ±1, поэтому единичная авария не размывается фоновыми новостями.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: EVENT FEED ============ -->
+  <section class="tab-panel" id="panel-feed">
+    <div class="sector-rail">
+      <span><span class="plus">+</span> СЕКТОР 02-1 · ЛЕНТА СОБЫТИЙ (СОРТИРОВКА ПО |IMPACT|)</span>
+      <span>ПЕРЕПЕЧАТКИ ЗА 48 ЧАСОВ СКЛЕЕНЫ В ЕДИНЫЕ КЛАСТЕРЫ-СОБЫТИЯ</span>
+      <span><span class="plus">+</span> 18 ПОДРАЗДЕЛЕНИЙ</span>
+    </div>
+
+    <div class="filters-bar">
+      <input type="text" class="input-ctrl" id="searchInput" placeholder="Поиск по заголовку или объяснению..." />
+      <select class="input-ctrl" id="deptSelect" aria-label="Фильтр по подразделению">
+        <option value="all">Все 18 подразделений</option>
+        <option value="mine">Рудник (карьер и подземная добыча)</option>
+        <option value="zif">Золотоизвлекательная фабрика (ЗИФ)</option>
+        <option value="energy_hpp">Энергетика и ГЭС</option>
+        <option value="assets_maint">Дирекция по тех. состоянию активов</option>
+        <option value="geotech">Геотехническая служба</option>
+        <option value="capex">Управление капстроительства</option>
+        <option value="procurement_logistics">Закупки и логистика</option>
+        <option value="finance">Финансы и экономика</option>
+        <option value="hr">Управление персоналом (HR)</option>
+        <option value="ohs">Охрана труда и промбезопасность</option>
+        <option value="ecology">Экология</option>
+        <option value="gr_pr">Связи с государством и общественностью (GR/PR)</option>
+        <option value="security">Служба безопасности</option>
+        <option value="it_asu">Управление по ИТ и АСУ</option>
+        <option value="data_analytics">Управление дата-аналитики и инноваций</option>
+        <option value="medical">Медицинская служба</option>
+        <option value="camp_admin">Вахтовый посёлок и АХЧ</option>
+        <option value="executive">Руководство компании</option>
+      </select>
+      <select class="input-ctrl" id="catSelect" aria-label="Фильтр по категории риска">
+        <option value="all">Все 5 категорий риска</option>
+        <option value="economic">Экономический (≥ 3)</option>
+        <option value="political">Политический (≥ 3)</option>
+        <option value="social">Социальный (≥ 3)</option>
+        <option value="technological">Технологический (≥ 3)</option>
+        <option value="natural">Природный (≥ 3)</option>
+      </select>
+      <select class="input-ctrl" id="toneSelect" aria-label="Фильтр по тону">
+        <option value="all">Все тональности</option>
+        <option value="negative">Только риски (−)</option>
+        <option value="positive">Только возможности (+)</option>
+      </select>
+    </div>
+
+    <div id="feedContainer"></div>
+  </section>
+
+</main>
+
+<script>
+  const DEPT_LABELS = {
+    mine: 'Рудник',
+    zif: 'ЗИФ',
+    energy_hpp: 'Энергетика и ГЭС',
+    assets_maint: 'Техсостояние активов',
+    geotech: 'Геотехника',
+    capex: 'Капстроительство',
+    procurement_logistics: 'Закупки и логистика',
+    finance: 'Финансы и экономика',
+    hr: 'HR',
+    ohs: 'Охрана труда',
+    ecology: 'Экология',
+    gr_pr: 'GR и PR',
+    security: 'Служба безопасности',
+    it_asu: 'ИТ и АСУ',
+    data_analytics: 'Дата-аналитика',
+    medical: 'Медслужба',
+    camp_admin: 'Вахтовый посёлок и АХЧ',
+    executive: 'Руководство'
+  };
+
+  const EVENTS = [
+    {
+      id: '1842', date: '09.12.2026', sources: '3 источника (repost.uz, akchabar.kg, 24.kg) · C_src=1.05',
+      title: 'Энергодефицит в Кыргызстане: ограничения мощности в часы пик сохранятся до 2028 года',
+      tone: 'negative', impact: -4.0,
+      cats: { economic: 2, political: 3, social: 2, technological: 4, natural: 2 },
+      depts: ['energy_hpp', 'zif', 'mine', 'executive'],
+      expl: 'Заявление подтверждает структурный энергодефицит в КР до ввода собственной малой ГЭС в 2028 году. Сохраняются высокие риски лимитов мощности и затрат на аварийные ДГУ.'
+    },
+    {
+      id: '1238', date: '08.12.2026', sources: '4 источника (caravan-info, bulak.kg, egov.kg, economist.kg) · C_src=1.07',
+      title: 'На перевалах Тоо-Ашуу и Өтмөк ввели ограничения для большегрузов из-за снегопада',
+      tone: 'negative', impact: -4.0,
+      cats: { economic: 3, political: 1, social: 1, technological: 4, natural: 4 },
+      depts: ['procurement_logistics', 'mine', 'zif', 'camp_admin', 'hr'],
+      expl: 'Ограничение движения грузовиков на перевалах Тоо-Ашуу и Өтмөк напрямую затрудняет доставку ГСМ, реагентов и пересменку вахты 15/15.'
+    },
+    {
+      id: '1122', date: '06.12.2026', sources: '2 источника (akchabar.kg, tazabek.kg) · C_src=1.03',
+      title: 'В строительство подземного рудника на месторождении Джеруй вложат $180 млн',
+      tone: 'positive', impact: 4.0,
+      cats: { economic: 4, political: 1, social: 2, technological: 4, natural: 0 },
+      depts: ['executive', 'mine', 'capex', 'finance'],
+      expl: 'Масштабные инвестиции подтверждают переход Джеруя на подземную отработку, расширение минерально-сырьевой базы и продление срока службы актива.'
+    },
+    {
+      id: '714', date: '03.12.2026', sources: '2 источника (mining.com, kitco.com) · C_src=1.03',
+      title: 'Gold price gains 2.3% to $3,743/oz as investors shift toward bullion',
+      tone: 'positive', impact: 4.0,
+      cats: { economic: 4, political: 0, social: 0, technological: 0, natural: 0 },
+      depts: ['finance', 'executive'],
+      expl: 'Уверенный рост мировых котировок золота напрямую увеличивает валютную выручку от реализации металла и маржинальность бизнеса.'
+    },
+    {
+      id: '133', date: '08.12.2026', sources: '2 источника (24.kg, economist.kg) · C_src=1.03',
+      title: 'МИД КР: ещё несколько банков Кыргызстана могут попасть под 22-й пакет санкций ЕС',
+      tone: 'negative', impact: -4.0,
+      cats: { economic: 4, political: 4, social: 0, technological: 0, natural: 0 },
+      depts: ['finance', 'procurement_logistics', 'gr_pr', 'executive'],
+      expl: 'Риск расширения санкций на банковский сектор КР усложняет трансграничные расчёты и оплату импортного горного оборудования и запчастей.'
+    },
+    {
+      id: '450', date: '23.11.2026', sources: '1 источник (24.kg) · C_src=1.00',
+      title: 'Аналитики предупредили о рисках сокращения поставок зимнего дизельного топлива из РФ',
+      tone: 'negative', impact: -3.5,
+      cats: { economic: 4, political: 1, social: 0, technological: 4, natural: 0 },
+      depts: ['procurement_logistics', 'energy_hpp', 'mine', 'finance'],
+      expl: 'Высокая доля импорта топлива из РФ создаёт риск дефицита и удорожания зимнего дизеля для горной техники и резервных ДГУ.'
+    },
+    {
+      id: '21', date: '09.12.2026', sources: '2 источника (24.kg, economist.kg) · C_src=1.03',
+      title: 'Минприроды Кыргызстана просят упростить процедуры регулирования горнодобывающей отрасли',
+      tone: 'positive', impact: 3.0,
+      cats: { economic: 3, political: 4, social: 2, technological: 0, natural: 0 },
+      depts: ['gr_pr', 'ecology', 'mine', 'finance', 'executive'],
+      expl: 'Снижение административных барьеров в недропользовании ускоряет согласования проектов и снижает регуляторную нагрузку на компанию.'
+    },
+    {
+      id: '312', date: '09.12.2026', sources: '1 источник (economist.kg) · C_src=1.00',
+      title: 'Доллар по 90 сомов: ЕАБР обновил прогноз плавного роста валютного курса до 2029 года',
+      tone: 'positive', impact: 2.0,
+      cats: { economic: 3, political: 0, social: 0, technological: 0, natural: 0 },
+      depts: ['finance', 'procurement_logistics', 'executive'],
+      expl: 'Плавное укрепление доллара США положительно для экспортёра золота с валютной выручкой и частью локальных затрат в национальной валюте.'
+    }
+  ];
+
+  function renderFeed() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const dept = document.getElementById('deptSelect').value;
+    const cat = document.getElementById('catSelect').value;
+    const tone = document.getElementById('toneSelect').value;
+
+    const filtered = EVENTS
+      .filter(e => {
+        if (dept !== 'all' && !e.depts.includes(dept)) return false;
+        if (cat !== 'all' && (e.cats[cat] || 0) < 3) return false;
+        if (tone !== 'all' && e.tone !== tone) return false;
+        if (q && !(e.title + ' ' + e.expl).toLowerCase().includes(q)) return false;
+        return true;
+      })
+      .sort((a, b) => Math.abs(b.impact) - Math.abs(a.impact));
+
+    document.getElementById('feedCountBadge').textContent = filtered.length;
+    const wrap = document.getElementById('feedContainer');
+    wrap.innerHTML = filtered.map(e => {
+      const cls = Math.abs(e.impact) >= 4 && e.impact < 0 ? 'crit' : (e.impact > 0 ? 'pos' : 'med');
+      const badgeCls = e.impact < 0 ? 'badge-avariya' : 'badge-norma';
+      const signStr = e.impact > 0 ? `+${e.impact.toFixed(1)}` : `${e.impact.toFixed(1)}`;
+      const toneStr = e.impact <= -4 ? 'Критический риск' : (e.impact < 0 ? 'Риск' : 'Возможность');
+      const catNames = { economic: 'Экономика', political: 'Политика', social: 'Соцсфера', technological: 'Технологии', natural: 'Природа' };
+      const catsHtml = Object.entries(e.cats).map(([k, v]) => {
+        const cCls = v >= 4 ? (e.impact > 0 ? 'pos' : 'hi') : (v === 3 ? 'mid' : '');
+        return `<span class="tag-cat ${cCls}">${catNames[k]}: ${v}</span>`;
+      }).join('');
+      const deptsHtml = e.depts.map(d => `<span class="tag-dept">${DEPT_LABELS[d] || d}</span>`).join('');
+      return `
+        <article class="event-item ${cls}">
+          <div class="ev-top">
+            <div>
+              <div class="ev-title">${e.title}</div>
+              <div class="ev-sub">${e.date} · ${e.sources}</div>
+            </div>
+            <span class="badge ${badgeCls} num">${signStr} · ${toneStr}</span>
+          </div>
+          <p class="ev-expl"><strong>Объяснение:</strong> ${e.expl}</p>
+          <div class="ev-bottom">
+            <div class="tag-row">${deptsHtml}</div>
+            <div class="tag-row">${catsHtml}</div>
+          </div>
+        </article>`;
+    }).join('') || '<div class="card" style="text-align:center; color:var(--aa-gray);">По выбранным фильтрам событий не найдено.</div>';
+  }
+
+  // Tab switching + URL param support (?tab=summary|feed)
+  function activateTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${name}`));
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+  document.querySelectorAll('.period-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.period-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('periodLabel').textContent = `${b.dataset.days} ДНЕЙ`;
+  }));
+  const offBtn = document.getElementById('offlineToggle');
+  offBtn.addEventListener('click', () => {
+    const isOn = offBtn.classList.toggle('on');
+    offBtn.setAttribute('aria-pressed', String(isOn));
+    document.getElementById('coreStatusText').textContent = isOn
+      ? 'Автономное ядро: активно (CPU ~35 мс)'
+      : 'Контур 1 + опциональное обогащение текста';
+  });
+
+  ['searchInput', 'deptSelect', 'catSelect', 'toneSelect'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderFeed);
+    document.getElementById(id).addEventListener('change', renderFeed);
+  });
+
+  renderFeed();
+  const params = new URLSearchParams(window.location.search);
+  const hashTab = window.location.hash.replace('#', '');
+  const initTab = params.get('tab') || hashTab;
+  if (['summary', 'feed'].includes(initTab)) {
+    activateTab(initTab);
+  }
+</script>
+</body>
+</html>

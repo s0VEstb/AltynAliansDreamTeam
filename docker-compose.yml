@@ -1,0 +1,11 @@
+services:
+  altyn-index:
+    build: .
+    container_name: altyn-external-index
+    ports:
+      - "8000:8000"
+    environment:
+      - ALTYN_OFFLINE_MODE=true
+      - ALTYN_USE_LLM=false
+      - OMP_NUM_THREADS=1
+    restart: unless-stopped

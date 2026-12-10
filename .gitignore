@@ -1,0 +1,20 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+data/altyn.db*
+data/raw/
+data/smoke/
+data 2/
+Erbolot/
+message.txt
+concept/
+CONTEXT_DUMP.md
+*Альянс Алтын*/
+Брендбук*.pdf
+*Дата-аналитика.pdf
+Концепция_*.pdf
+DreamTeam_*.pdf
+frontend/node_modules/

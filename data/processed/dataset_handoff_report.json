@@ -1,0 +1,43 @@
+{
+  "prompt_dev_count": 20,
+  "golden_test": {
+    "total": 57,
+    "relevant": 20,
+    "noise": 37,
+    "noise_ratio": 0.649,
+    "positive": 10,
+    "negative": 10
+  },
+  "train_labeled": {
+    "total": 1258,
+    "real_count": 1100,
+    "synthetic_count": 158,
+    "relevant": 675,
+    "noise": 583,
+    "positive": 303,
+    "negative": 372,
+    "critical_real_count": 7,
+    "min_dept_count": 25,
+    "dept_counts": {
+      "assets_maint": 28,
+      "camp_admin": 73,
+      "capex": 39,
+      "data_analytics": 28,
+      "ecology": 36,
+      "energy_hpp": 124,
+      "executive": 277,
+      "finance": 308,
+      "geotech": 50,
+      "gr_pr": 116,
+      "hr": 66,
+      "it_asu": 40,
+      "medical": 25,
+      "mine": 104,
+      "ohs": 79,
+      "procurement_logistics": 183,
+      "security": 30,
+      "zif": 75
+    }
+  },
+  "overlap_check": "PASSED (0 overlaps by id, url, cluster_id)"
+}

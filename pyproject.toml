@@ -1,0 +1,9 @@
+[project]
+name = "altyn-external-index"
+version = "0.1.0"
+description = "Autonomous two-level external environment impact index for Alliance Altyn"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

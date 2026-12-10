@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Индекс влияния внешней среды — ОсОО «Альянс Алтын»</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon-color.svg" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <style>
+    :root {
+      --aa-yellow: #FCB018;
+      --aa-yellow-soft: #FFECC5;
+      --aa-orange: #FF760D;
+      --aa-norma: #00948D;
+      --aa-avariya: #E22D00;
+      --aa-white: #FFFFFF;
+      --aa-bg: #F4F4F4;
+      --aa-border: #EAEAEA;
+      --aa-border-strong: #D9D9D9;
+      --aa-gray-light: #A7A7A7;
+      --aa-gray: #646464;
+      --aa-gray-dark: #333333;
+      --aa-surface-dark: #222222;
+      --aa-header-dark: #121212;
+      --aa-black: #000000;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Onest', system-ui, -apple-system, sans-serif;
+      background: var(--aa-bg);
+      color: var(--aa-black);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num {
+      font-family: 'Lato', 'Onest', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= HEADER (#121212) ================= */
+    .topbar {
+      background: var(--aa-header-dark);
+      color: var(--aa-white);
+      border-bottom: 1px solid var(--aa-surface-dark);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 18px; }
+    .brand-logo { height: 30px; width: auto; display: block; }
+    .v-sep { width: 1px; height: 26px; background: var(--aa-gray-dark); }
+    .brand-title { font-size: 14px; font-weight: 500; color: var(--aa-white); letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--aa-gray-light); }
+
+    .top-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--aa-surface-dark);
+      border: 1px solid var(--aa-gray-dark);
+      font-size: 12px;
+      color: var(--aa-white);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--aa-norma);
+      flex-shrink: 0;
+    }
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--aa-surface-dark);
+      border: 1px solid var(--aa-gray-dark);
+      color: var(--aa-white);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .toggle-btn.on { border-color: var(--aa-yellow); }
+    .switch-track {
+      width: 28px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--aa-gray);
+      position: relative;
+      transition: background 0.2s;
+    }
+    .toggle-btn.on .switch-track { background: var(--aa-yellow); }
+    .switch-knob {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--aa-white);
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s;
+    }
+    .toggle-btn.on .switch-knob {
+      transform: translateX(12px);
+      background: var(--aa-header-dark);
+    }
+    .period-group {
+      display: inline-flex;
+      background: var(--aa-surface-dark);
+      border: 1px solid var(--aa-gray-dark);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .period-btn {
+      border: 0;
+      background: transparent;
+      color: var(--aa-gray-light);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .period-btn.active { background: var(--aa-yellow); color: var(--aa-black); }
+    .refresh-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--aa-gray-dark);
+      background: var(--aa-yellow);
+      color: var(--aa-black);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .refresh-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* ================= TABS BAR ================= */
+    .tab-bar-wrap { background: var(--aa-white); border-bottom: 1px solid var(--aa-border); }
+    .tab-bar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .tabs { display: flex; gap: 4px; }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--aa-gray);
+      padding: 14px 18px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--aa-black); }
+    .tab-btn.active { color: var(--aa-black); border-bottom-color: var(--aa-orange); }
+    .tab-count {
+      font-family: 'Lato', 'Onest', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--aa-bg);
+      color: var(--aa-gray-dark);
+    }
+    .tab-btn.active .tab-count { background: var(--aa-yellow-soft); color: var(--aa-black); }
+    .tab-meta { font-size: 12px; color: var(--aa-gray); display: flex; align-items: center; gap: 10px; }
+
+    /* ================= MAIN ================= */
+    .main { max-width: 1380px; margin: 0 auto; padding: 20px 32px 48px; }
+    .sector-rail {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--aa-gray);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--aa-border-strong);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .plus { color: var(--aa-orange); font-weight: 700; font-size: 14px; line-height: 1; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--aa-white);
+      border: 1px solid var(--aa-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      position: relative;
+    }
+    .card-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--aa-gray);
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-norma { background: rgba(0, 148, 141, 0.12); color: var(--aa-norma); }
+    .badge-avariya { background: rgba(226, 45, 0, 0.12); color: var(--aa-avariya); }
+    .badge-warn { background: var(--aa-yellow-soft); color: var(--aa-black); }
+    .badge-dark { background: var(--aa-surface-dark); color: var(--aa-white); }
+    .badge-muted { background: var(--aa-bg); color: var(--aa-gray-dark); }
+
+    .tail-banner {
+      background: var(--aa-white);
+      border: 1px solid var(--aa-avariya);
+      border-left: 5px solid var(--aa-avariya);
+      border-radius: 12px;
+      padding: 11px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tail-banner.hidden { display: none; }
+    .tail-left { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: 13px; }
+    .tail-pill {
+      background: var(--aa-avariya);
+      color: var(--aa-white);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ================= TAB 1 ================= */
+    .macro-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .macro-card {
+      background: var(--aa-white);
+      border: 1px solid var(--aa-border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .macro-card.alert { border-color: var(--aa-orange); }
+    .macro-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--aa-gray);
+    }
+    .macro-val { font-size: 20px; font-weight: 700; color: var(--aa-black); line-height: 1.15; }
+    .macro-sub { font-size: 12px; color: var(--aa-gray); }
+    .c-norma { color: var(--aa-norma); font-weight: 600; }
+    .c-avariya { color: var(--aa-avariya); font-weight: 600; }
+    .c-orange { color: var(--aa-orange); font-weight: 600; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr 330px;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .index-hero-num {
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin: 6px 0 12px;
+    }
+    .scale-bar {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--aa-avariya) 0%, var(--aa-orange) 28%, var(--aa-yellow) 50%, var(--aa-norma) 100%);
+      margin: 8px 0 6px;
+    }
+    .scale-marker {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 4px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--aa-black);
+      transition: left 0.25s;
+    }
+    .scale-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--aa-gray); }
+    .index-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--aa-border);
+    }
+    .stat-mini span { display: block; font-size: 11px; color: var(--aa-gray); }
+    .stat-mini strong { font-size: 17px; font-weight: 700; color: var(--aa-black); }
+    .guard-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--aa-bg);
+      font-size: 12px;
+      color: var(--aa-gray-dark);
+      border-left: 3px solid var(--aa-orange);
+    }
+
+    .wf-list { margin-top: 10px; border-top: 1px solid var(--aa-border); padding-top: 12px; }
+    .wf-row {
+      display: grid;
+      grid-template-columns: 1fr 110px 64px;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--aa-bg);
+      font-size: 12.5px;
+    }
+    .wf-row:last-child { border-bottom: none; }
+    .wf-row.total { border-top: 1px solid var(--aa-border-strong); margin-top: 4px; padding-top: 9px; font-weight: 600; }
+    .wf-track { height: 8px; background: var(--aa-bg); border-radius: 4px; overflow: hidden; }
+    .wf-fill-neg { height: 100%; background: var(--aa-avariya); border-radius: 4px; }
+    .wf-fill-pos { height: 100%; background: var(--aa-norma); border-radius: 4px; }
+    .wf-fill-muted { height: 100%; background: var(--aa-gray-light); border-radius: 4px; }
+    .wf-val { text-align: right; font-weight: 700; }
+
+    .cat-item { margin-bottom: 12px; }
+    .cat-item:last-of-type { margin-bottom: 0; }
+    .cat-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; margin-bottom: 4px; }
+    .cat-meta { font-size: 11px; color: var(--aa-gray); margin-left: 6px; }
+    .cat-track { height: 8px; background: var(--aa-bg); border-radius: 4px; overflow: hidden; }
+    .cat-bar { height: 100%; border-radius: 4px; background: var(--aa-yellow); }
+    .cat-bar.hi { background: var(--aa-avariya); }
+    .cat-bar.med { background: var(--aa-orange); }
+    .cat-bar.pos { background: var(--aa-norma); }
+
+    /* ================= TAB 2 ================= */
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .input-ctrl, .textarea-ctrl {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--aa-border-strong);
+      background: var(--aa-white);
+      color: var(--aa-black);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      width: 100%;
+    }
+    .input-ctrl { height: 40px; }
+    .textarea-ctrl { min-height: 92px; resize: vertical; line-height: 1.45; }
+    .input-ctrl:focus, .textarea-ctrl:focus { border-color: var(--aa-yellow); }
+
+    .event-item {
+      background: var(--aa-white);
+      border: 1px solid var(--aa-border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 10px;
+    }
+    .event-item.crit { border-left: 4px solid var(--aa-avariya); }
+    .event-item.pos { border-left: 4px solid var(--aa-norma); }
+    .event-item.med { border-left: 4px solid var(--aa-yellow); }
+    .ev-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 8px; }
+    .ev-title { font-size: 15px; font-weight: 600; color: var(--aa-black); line-height: 1.3; }
+    .ev-sub { font-size: 12px; color: var(--aa-gray); margin-top: 3px; }
+    .ev-expl { font-size: 13px; color: var(--aa-gray-dark); margin-bottom: 10px; }
+    .ev-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-dept {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--aa-surface-dark);
+      color: var(--aa-white);
+    }
+    .tag-cat {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--aa-bg);
+      color: var(--aa-gray-dark);
+    }
+    .tag-cat.hi { background: rgba(226, 45, 0, 0.12); color: var(--aa-avariya); }
+    .tag-cat.mid { background: var(--aa-yellow-soft); color: var(--aa-black); }
+    .tag-cat.pos { background: rgba(0, 148, 141, 0.12); color: var(--aa-norma); }
+
+    /* ================= TAB 3: SANDBOX & METRICS ================= */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .btn-primary {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--aa-yellow);
+      color: var(--aa-black);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--aa-border-strong);
+      background: var(--aa-white);
+      color: var(--aa-black);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--aa-orange); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .metrics-table th, .metrics-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--aa-border);
+    }
+    .metrics-table th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--aa-gray);
+      background: var(--aa-bg);
+    }
+    .upload-box {
+      border: 1px dashed var(--aa-gray-light);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--aa-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1120px) {
+      .macro-strip { grid-template-columns: repeat(2, 1fr); }
+      .summary-grid, .sandbox-grid { grid-template-columns: 1fr; }
+      .filters-bar { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <img src="/assets/logo-color-white.svg" alt="Альянс Алтын" class="brand-logo" />
+      <div class="v-sep"></div>
+      <div>
+        <div class="brand-title">Радар внешней среды · Месторождение Джеруй</div>
+        <div class="brand-sub">Индекс влияния новостной повестки и макро-индикаторов · Dream Team</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="status-chip">
+        <span class="status-dot" id="coreStatusDot"></span>
+        <span id="coreStatusText">Автономное ядро: активно</span>
+      </div>
+      <button type="button" class="toggle-btn on" id="offlineToggle" aria-pressed="true">
+        <span>Без внешних ИИ</span>
+        <span class="switch-track"><span class="switch-knob"></span></span>
+      </button>
+      <div class="period-group" id="periodGroup">
+        <button type="button" class="period-btn" data-days="7">7 дн</button>
+        <button type="button" class="period-btn" data-days="14">14 дн</button>
+        <button type="button" class="period-btn active" data-days="30">30 дн</button>
+        <button type="button" class="period-btn" data-days="60">60 дн</button>
+      </div>
+      <button type="button" class="refresh-btn" id="refreshBtn">Обновить данные</button>
+    </div>
+  </div>
+</header>
+
+<div class="tab-bar-wrap">
+  <div class="tab-bar">
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="summary" role="tab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Сводка руководителя
+      </button>
+      <button type="button" class="tab-btn" data-tab="feed" role="tab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Лента событий
+        <span class="tab-count" id="feedCountBadge">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="sandbox" role="tab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        Песочница жюри и метрики ML
+      </button>
+    </nav>
+    <div class="tab-meta">
+      <span>Дата среза: <strong class="num" id="metaDate">...</strong></span>
+      <span>·</span>
+      <span>Кластеров: <strong class="num" id="metaClusters">...</strong></span>
+      <span>·</span>
+      <span id="metaModelVer">contour1-v1</span>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- ============ TAB 1: EXECUTIVE SUMMARY ============ -->
+  <section class="tab-panel active" id="panel-summary">
+    <div class="sector-rail">
+      <span><span class="plus">+</span> СЕКТОР 01-1 · КАРТИНА ДНЯ ЗА 60 СЕКУНД</span>
+      <span>ОКНО РАСЧЁТА: <strong id="periodLabel">30 ДНЕЙ</strong> · ФОРМУЛА: 65% НОВОСТИ + 35% МАКРО</span>
+      <span><span class="plus">+</span> СЕКТОР 02-1</span>
+    </div>
+
+    <div class="tail-banner hidden" id="tailBanner">
+      <div class="tail-left">
+        <span class="tail-pill">Tail-Risk Guard активен</span>
+        <span id="tailBannerText">За последние 72 часа зафиксированы критические события уровня ≤ −4. Верхняя граница индекса ограничена нулём.</span>
+      </div>
+      <span class="badge badge-avariya">Порог алерта: impact ≤ −4</span>
+    </div>
+
+    <div class="macro-strip" id="macroStrip"></div>
+
+    <div class="summary-grid">
+      <div class="card">
+        <div class="card-kicker">
+          <span>Единый индекс влияния</span>
+          <span class="badge badge-warn" id="heroStatusBadge">...</span>
+        </div>
+        <div class="index-hero-num num" id="heroIndexNum">0.00</div>
+        <div class="scale-bar"><div class="scale-marker" id="scaleMarker"></div></div>
+        <div class="scale-ticks num">
+          <span>−5 Риск</span>
+          <span>0 Нейтрально</span>
+          <span>+5 Возможность</span>
+        </div>
+
+        <div class="index-stats">
+          <div class="stat-mini">
+            <span>Изменение за 24 ч</span>
+            <strong class="num" id="statDelta24">0.00</strong>
+          </div>
+          <div class="stat-mini">
+            <span>Новости / Макро</span>
+            <strong class="num" id="statComponents">0.00 / 0.00</strong>
+          </div>
+          <div class="stat-mini">
+            <span>Релевантных (окно)</span>
+            <strong class="num" id="statRelCount">0</strong>
+          </div>
+          <div class="stat-mini">
+            <span>Критических (|s| ≥ 4)</span>
+            <strong class="num c-avariya" id="statCritCount">0</strong>
+          </div>
+        </div>
+
+        <div class="guard-note">
+          <strong>Контекст энергоснабжения:</strong> малая ГЭС вводится в 2028 году (собственная генерация сейчас 0%). Зависимость от внешней сети КР и переход на ДГУ имеют повышенный вес в технологической категории.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-kicker">
+          <span>Динамика индекса и точная факторная декомпозиция</span>
+          <span class="num">Инвариант суммы ≤ 10⁻⁶</span>
+        </div>
+
+        <svg id="historySvg" viewBox="0 0 620 142" width="100%" height="142" style="display:block;"></svg>
+        <div id="historyHoverNote" style="font-size:12px; color:var(--aa-gray); min-height:18px; margin-bottom:4px;">Нажмите или наведите на точку графика для просмотра значения на дату.</div>
+
+        <div class="wf-list" id="waterfallList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-kicker">
+          <span>Профиль 5 категорий риска</span>
+          <span class="num">Шкала −5..+5</span>
+        </div>
+        <p style="font-size:12px; color:var(--aa-gray); margin-bottom:14px;">
+          Направление и сила по категориям Приложения 2 с учётом веса W и периода полураспада T½.
+        </p>
+
+        <div id="categoryBars"></div>
+
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--aa-border); font-size:12px; color:var(--aa-gray);">
+          Событие силы <strong>±5</strong> имеет квадратичный вес <strong>25×</strong> относительно ±1, поэтому единичная авария не размывается фоновыми новостями.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: EVENT FEED ============ -->
+  <section class="tab-panel" id="panel-feed">
+    <div class="sector-rail">
+      <span><span class="plus">+</span> СЕКТОР 02-1 · ЛЕНТА СОБЫТИЙ (СОРТИРОВКА ПО |IMPACT|)</span>
+      <span>ПЕРЕПЕЧАТКИ ЗА 48 ЧАСОВ СКЛЕЕНЫ В ЕДИНЫЕ КЛАСТЕРЫ-СОБЫТИЯ</span>
+      <span><span class="plus">+</span> 18 ПОДРАЗДЕЛЕНИЙ</span>
+    </div>
+
+    <div class="filters-bar">
+      <input type="text" class="input-ctrl" id="searchInput" placeholder="Поиск по заголовку или объяснению..." />
+      <select class="input-ctrl" id="deptSelect" aria-label="Фильтр по подразделению">
+        <option value="">Все 18 подразделений</option>
+      </select>
+      <select class="input-ctrl" id="catSelect" aria-label="Фильтр по категории риска">
+        <option value="">Все 5 категорий риска</option>
+        <option value="economic">Экономический (≥ 1)</option>
+        <option value="political">Политический (≥ 1)</option>
+        <option value="technological">Технологический (≥ 1)</option>
+        <option value="natural">Природный (≥ 1)</option>
+        <option value="social">Социальный (≥ 1)</option>
+      </select>
+      <select class="input-ctrl" id="toneSelect" aria-label="Фильтр по тону">
+        <option value="">Все тональности</option>
+        <option value="negative">Только риски (−)</option>
+        <option value="positive">Только возможности (+)</option>
+      </select>
+    </div>
+
+    <div id="feedContainer"></div>
+  </section>
+
+  <!-- ============ TAB 3: JURY SANDBOX & ML METRICS ============ -->
+  <section class="tab-panel" id="panel-sandbox">
+    <div class="sector-rail">
+      <span><span class="plus">+</span> СЕКТОР 03-1 · ПЕСОЧНИЦА ЖЮРИ И ВАЛИДАЦИЯ КОНТУРА 1</span>
+      <span>АВТОНОМНЫЙ CPU-СКОРИНГ НЕВИДЕННЫХ НОВОСТЕЙ + ЧЕСТНЫЕ МЕТРИКИ GOLDEN TEST</span>
+      <span><span class="plus">+</span> КОНТУР 1 CPU</span>
+    </div>
+
+    <div class="sandbox-grid">
+      <div class="card">
+        <div class="card-kicker">
+          <span>Проверка произвольной новости (POST /api/evaluate)</span>
+          <span class="num" id="evalLatencyBadge">CPU</span>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="btn-secondary preset-btn" data-preset="sport">Омоним: золото в борьбе</button>
+          <button type="button" class="btn-secondary preset-btn" data-preset="usd">Курс USD +2%</button>
+          <button type="button" class="btn-secondary preset-btn" data-preset="power">Веерные отключения (Талас)</button>
+          <button type="button" class="btn-secondary preset-btn" data-preset="quake">Землетрясение M5.2 (Талас)</button>
+        </div>
+
+        <div style="display:grid; gap:10px;">
+          <input type="text" class="input-ctrl" id="evalTitle" placeholder="Заголовок новости..." />
+          <textarea class="textarea-ctrl" id="evalText" placeholder="Полный текст или лид новости..."></textarea>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <input type="text" class="input-ctrl" id="evalSource" value="jury_test" style="max-width:200px;" placeholder="Источник" />
+            <button type="button" class="btn-primary" id="evalSubmitBtn">Оценить и симулировать индекс</button>
+          </div>
+        </div>
+
+        <div id="evalResultBox" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-kicker">
+          <span>Пакетный экзамен (POST /api/evaluate/batch)</span>
+          <span>JSON / CSV</span>
+        </div>
+        <div class="upload-box">
+          <div>
+            <div style="font-weight:600; font-size:13px;">Загрузите файл новостей жюри (.csv или .json)</div>
+            <div style="font-size:12px; color:var(--aa-gray);">CSV с колонками title, text, source, published_at</div>
+          </div>
+          <input type="file" id="batchFileInput" accept=".csv,.json,.jsonl" />
+        </div>
+        <div id="batchResultBox" style="margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-kicker">
+        <span>Честные метрики качества ML (Golden Set: 57 экспертно проверенных новостей)</span>
+        <span class="num" id="metricsModelVer">...</span>
+      </div>
+      <p style="font-size:12.5px; color:var(--aa-gray); margin-bottom:10px;">
+        Контур 1 (гибрид multilingual-e5-small + TF-IDF word/char + 23 косинуса к Приложениям 1–2 + 20 доменных признаков) обучен на 1 278 строках (5-fold GroupKFold) и проверен на непересекающейся выборке без подгонки.
+      </p>
+      <div style="overflow-x:auto;">
+        <table class="metrics-table" id="metricsTable">
+          <thead>
+            <tr>
+              <th>Задача / KPI</th>
+              <th>Цель</th>
+              <th>TF-IDF Baseline</th>
+              <th>Контур 1 (Чистый ML)</th>
+              <th>Контур 1 + Guardrails</th>
+            </tr>
+          </thead>
+          <tbody id="metricsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const state = {
+    days: 30,
+    offline: true,
+    events: [],
+    meta: null,
+    deptMap: {},
+    lastBatchResult: null,
+  };
+
+  function escHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  function fmtSigned(v, dec = 2) {
+    const n = Number(v || 0);
+    if (n > 0) return '+' + n.toFixed(dec);
+    if (n < 0) return '−' + Math.abs(n).toFixed(dec);
+    return n.toFixed(dec);
+  }
+
+  function activateTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+
+  document.querySelectorAll('.period-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.period-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.days = Number(b.dataset.days);
+    document.getElementById('periodLabel').textContent = state.days + ' ДНЕЙ';
+    loadDashboard();
+  }));
+
+  const offBtn = document.getElementById('offlineToggle');
+  offBtn.addEventListener('click', () => {
+    state.offline = offBtn.classList.toggle('on');
+    offBtn.setAttribute('aria-pressed', String(state.offline));
+    document.getElementById('coreStatusText').textContent = state.offline
+      ? 'Автономное ядро: активно (CPU ~28 мс)'
+      : 'Контур 1 + опциональное обогащение (при наличии ключа)';
+  });
+
+  async function apiJson(url, opts = {}) {
+    const resp = await fetch(url, opts);
+    if (!resp.ok) {
+      const txt = await resp.text();
+      throw new Error(txt || ('HTTP ' + resp.status));
+    }
+    return resp.json();
+  }
+
+  function renderMacroStrip(indexData) {
+    const byId = {};
+    (indexData.macro_indicators || []).forEach(m => { byId[m.id] = m; });
+    const xau = byId.xau_usd || {};
+    const en = byId.energy_diesel || {};
+    const ws = byId.weather_seismic || {};
+    const usd = byId.usd_kgs || {};
+    const wsMeta = ws.meta || {};
+    const enMeta = en.meta || {};
+    const gridAlert = Number(enMeta.grid_signal_72h || 0) <= -2;
+    const wsAlert = Number(ws.normalized_score || 0) <= -1.5;
+
+    const cards = [
+      {
+        title: 'Золото XAU/USD',
+        right: 'Вес 0.45',
+        val: xau.raw_value != null ? ('$' + Number(xau.raw_value).toFixed(0) + ' / oz') : 'Н/Д',
+        sub: 'К 14 дн: ' + fmtSigned(xau.meta?.pct_vs_14d_ma || 0, 2) + '% · Вклад ' + fmtSigned(xau.contribution || 0, 2),
+        cls: Number(xau.contribution || 0) >= 0 ? 'c-norma' : 'c-avariya',
+        alert: false,
+      },
+      {
+        title: 'Энергосеть КР + Brent',
+        right: 'Вес 0.25',
+        val: gridAlert ? 'Ограничения сети' : ('Brent $' + Number(en.raw_value || 0).toFixed(1)),
+        sub: 'ГЭС в 2028 (0%) · Вклад ' + fmtSigned(en.contribution || 0, 2),
+        cls: gridAlert ? 'c-avariya' : 'c-norma',
+        alert: gridAlert,
+      },
+      {
+        title: 'Курс USD/KGS (НБКР)',
+        right: 'Вес 0.15',
+        val: usd.raw_value != null ? (Number(usd.raw_value).toFixed(2) + ' сом') : 'Н/Д',
+        sub: 'К 14 дн: ' + fmtSigned(usd.meta?.pct_vs_14d_ma || 0, 2) + '% · Вклад ' + fmtSigned(usd.contribution || 0, 2),
+        cls: Number(usd.contribution || 0) >= 0 ? 'c-norma' : 'c-orange',
+        alert: false,
+      },
+      {
+        title: 'Погода: Джеруй / Өтмөк',
+        right: 'Вес 0.15',
+        val: (wsMeta.jeruy_tmin != null ? Number(wsMeta.jeruy_tmin).toFixed(1) : '—') + ' / ' + (wsMeta.otmok_tmin != null ? Number(wsMeta.otmok_tmin).toFixed(1) : '—') + ' °C',
+        sub: 'Өтмөк снег ' + Number(wsMeta.otmok_snow_cm || 0).toFixed(1) + ' см · Вклад ' + fmtSigned(ws.contribution || 0, 2),
+        cls: wsAlert ? 'c-avariya' : 'c-norma',
+        alert: wsAlert,
+      },
+      {
+        title: 'Сейсмика USGS 250 км',
+        right: '72 ч',
+        val: Number(wsMeta.seismic_max_mag || 0) >= 3 ? ('M ' + Number(wsMeta.seismic_max_mag).toFixed(1)) : 'Фон в норме',
+        sub: Number(wsMeta.seismic_max_mag || 0) >= 3 ? 'Зафиксированы толчки рядом с Джеруем' : 'Толчков M ≥ 3.0 не зафиксировано',
+        cls: Number(wsMeta.seismic_max_mag || 0) >= 4.5 ? 'c-avariya' : 'c-norma',
+        alert: Number(wsMeta.seismic_max_mag || 0) >= 4.5,
+      },
+    ];
+
+    document.getElementById('macroStrip').innerHTML = cards.map(c => `
+      <div class="macro-card ${c.alert ? 'alert' : ''}">
+        <div class="macro-top"><span>${escHtml(c.title)}</span><span class="num">${escHtml(c.right)}</span></div>
+        <div class="macro-val num">${escHtml(c.val)}</div>
+        <div class="macro-sub"><span class="${c.cls}">${escHtml(c.sub)}</span></div>
+      </div>
+    `).join('');
+  }
+
+  function renderHistorySvg(history) {
+    const svg = document.getElementById('historySvg');
+    const note = document.getElementById('historyHoverNote');
+    if (!history || !history.length) {
+      svg.innerHTML = '';
+      return;
+    }
+    const w = 620, h = 142, x0 = 32, x1 = 602, yTop = 18, yBot = 122;
+    const yMid = (yTop + yBot) / 2;
+    const toY = v => yMid - (Math.max(-5, Math.min(5, v)) / 5) * (yMid - yTop);
+    const step = history.length > 1 ? (x1 - x0) / (history.length - 1) : 0;
+    const pts = history.map((p, i) => [x0 + i * step, toY(p.index_value), p]);
+
+    const polyPts = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    const circles = pts.map((p, idx) => {
+      const col = p[2].tail_risk_triggered ? '#E22D00' : (p[2].index_value >= 0 ? '#00948D' : '#FF760D');
+      const r = (idx === pts.length - 1 || p[2].tail_risk_triggered) ? 4.5 : 3;
+      return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${col}" stroke="#FFFFFF" stroke-width="1.2" style="cursor:pointer" data-idx="${idx}" />`;
+    }).join('');
+
+    svg.innerHTML = `
+      <line x1="${x0}" y1="${yTop}" x2="${x1}" y2="${yTop}" stroke="#EAEAEA" stroke-width="1"/>
+      <line x1="${x0}" y1="${yMid}" x2="${x1}" y2="${yMid}" stroke="#A7A7A7" stroke-width="1" stroke-dasharray="4 3"/>
+      <line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="#EAEAEA" stroke-width="1"/>
+      <text x="4" y="${yTop + 4}" font-family="Lato,sans-serif" font-size="10" fill="#646464">+5</text>
+      <text x="10" y="${yMid + 4}" font-family="Lato,sans-serif" font-size="10" fill="#000000" font-weight="700">0</text>
+      <text x="4" y="${yBot + 4}" font-family="Lato,sans-serif" font-size="10" fill="#646464">−5</text>
+      <polyline fill="none" stroke="#000000" stroke-width="2.2" points="${polyPts}" />
+      ${circles}
+    `;
+
+    svg.querySelectorAll('circle[data-idx]').forEach(el => {
+      const handler = () => {
+        const pt = history[Number(el.dataset.idx)];
+        note.innerHTML = `Дата <strong class="num">${escHtml(pt.date)}</strong>: индекс <strong class="num">${fmtSigned(pt.index_value, 2)}</strong> (новости ${fmtSigned(pt.news_component, 2)}, макро ${fmtSigned(pt.macro_component, 2)})${pt.tail_risk_triggered ? ' · Tail-Risk Guard активен' : ''}`;
+      };
+      el.addEventListener('mouseenter', handler);
+      el.addEventListener('click', handler);
+    });
+  }
+
+  function renderSummary(indexData, eventsData, healthData) {
+    document.getElementById('metaDate').textContent = indexData.as_of_date;
+    document.getElementById('metaClusters').textContent = String(healthData.events_count || 0);
+    document.getElementById('metaModelVer').textContent = healthData.model_version || 'contour1-v1';
+
+    const tail = document.getElementById('tailBanner');
+    tail.classList.toggle('hidden', !indexData.tail_risk_guard);
+
+    const val = Number(indexData.current_index || 0);
+    const heroEl = document.getElementById('heroIndexNum');
+    heroEl.textContent = fmtSigned(val, 2);
+    heroEl.style.color = indexData.status_badge === 'avariya' ? 'var(--aa-avariya)' : (val >= 0 ? 'var(--aa-norma)' : 'var(--aa-orange)');
+
+    const badge = document.getElementById('heroStatusBadge');
+    badge.textContent = indexData.status_label;
+    badge.className = 'badge ' + (indexData.status_badge === 'avariya' ? 'badge-avariya' : (indexData.status_badge === 'norma' ? 'badge-norma' : 'badge-warn'));
+
+    const pctPos = Math.max(2, Math.min(98, ((val + 5) / 10) * 100));
+    document.getElementById('scaleMarker').style.left = pctPos.toFixed(1) + '%';
+
+    const d24 = Number(indexData.delta_24h || 0);
+    const d24El = document.getElementById('statDelta24');
+    d24El.textContent = fmtSigned(d24, 2);
+    d24El.className = 'num ' + (d24 < 0 ? 'c-avariya' : (d24 > 0 ? 'c-norma' : ''));
+
+    document.getElementById('statComponents').textContent =
+      fmtSigned(indexData.news_component, 2) + ' / ' + fmtSigned(indexData.macro_component, 2);
+    document.getElementById('statRelCount').textContent = String(eventsData.total || 0);
+    document.getElementById('statCritCount').textContent = String(eventsData.critical_count || 0);
+
+    renderMacroStrip(indexData);
+    renderHistorySvg(indexData.history || []);
+
+    const factors = indexData.top_factors || [];
+    const maxAbs = Math.max(0.05, ...factors.map(f => Math.abs(f.contribution)), Math.abs(indexData.other_factors_sum || 0));
+    const wfHtml = [
+      `<div class="card-kicker" style="margin-bottom:4px;"><span>Из чего сложился индекс (точный аддитивный вклад)</span><span>Новости 65% + Макро 35%</span></div>`,
+      ...factors.slice(0, 6).map(f => {
+        const w = Math.min(100, Math.round((Math.abs(f.contribution) / maxAbs) * 100));
+        const fill = f.contribution >= 0 ? 'wf-fill-pos' : 'wf-fill-neg';
+        const valCls = f.contribution >= 0 ? 'c-norma' : 'c-avariya';
+        return `
+          <div class="wf-row">
+            <span>${escHtml(f.label)}</span>
+            <div class="wf-track"><div class="${fill}" style="width:${w}%;"></div></div>
+            <span class="wf-val num ${valCls}">${fmtSigned(f.contribution, 3)}</span>
+          </div>`;
+      }),
+      `<div class="wf-row">
+        <span>Прочие события и остаток декомпозиции</span>
+        <div class="wf-track"><div class="wf-fill-muted" style="width:${Math.min(100, Math.round((Math.abs(indexData.other_factors_sum || 0) / maxAbs) * 100))}%;"></div></div>
+        <span class="wf-val num">${fmtSigned(indexData.other_factors_sum || 0, 3)}</span>
+      </div>`,
+      `<div class="wf-row total">
+        <span>Итоговый индекс внешней среды I(t)</span>
+        <div></div>
+        <span class="wf-val num ${val < 0 ? 'c-avariya' : 'c-norma'}">${fmtSigned(val, 2)}</span>
+      </div>`,
+    ].join('');
+    document.getElementById('waterfallList').innerHTML = wfHtml;
+
+    const catsHtml = (indexData.categories || []).map(c => {
+      const mag = Math.abs(Number(c.score || 0));
+      const w = Math.min(100, Math.round((mag / 5) * 100));
+      const cls = c.score <= -2.5 ? 'c-avariya' : (c.score < 0 ? 'c-orange' : (c.score > 0 ? 'c-norma' : ''));
+      const barCls = c.score <= -2.5 ? 'hi' : (c.score < 0 ? 'med' : (c.score > 0 ? 'pos' : ''));
+      return `
+        <div class="cat-item">
+          <div class="cat-top">
+            <span><strong>${escHtml(c.name)}</strong><span class="cat-meta">W=${c.weight} · T½=${c.half_life_days} дн · ${c.events_count} соб.</span></span>
+            <strong class="num ${cls}">${fmtSigned(c.score, 2)}</strong>
+          </div>
+          <div class="cat-track"><div class="cat-bar ${barCls}" style="width:${w}%;"></div></div>
+        </div>`;
+    }).join('');
+    document.getElementById('categoryBars').innerHTML = catsHtml;
+  }
+
+  function renderEventCard(e) {
+    const cls = Math.abs(e.impact) >= 4 && e.impact < 0 ? 'crit' : (e.impact > 0 ? 'pos' : 'med');
+    const badgeCls = e.impact < 0 ? 'badge-avariya' : (e.impact > 0 ? 'badge-norma' : 'badge-muted');
+    const toneStr = e.is_relevant === 0 ? 'Нерелевантно (шум)' : (e.impact <= -4 ? 'Критический риск' : (e.impact < 0 ? 'Риск' : 'Возможность'));
+    const catNames = { economic: 'Экономика', political: 'Политика', social: 'Соцсфера', technological: 'Технологии', natural: 'Природа' };
+    const catsHtml = Object.entries(e.categories || {}).map(([k, v]) => {
+      const cCls = v >= 4 ? (e.impact > 0 ? 'pos' : 'hi') : (v >= 2 ? 'mid' : '');
+      return `<span class="tag-cat ${cCls}">${catNames[k] || k}: ${Number(v).toFixed(1)}</span>`;
+    }).join('');
+    const deptsHtml = (e.departments || []).map(d => `<span class="tag-dept">${escHtml(state.deptMap[d] || d)}</span>`).join('');
+    const urlsHtml = (e.source_urls || []).slice(0, 3).map(u => `<a href="${escHtml(u)}" target="_blank" rel="noopener" style="color:var(--aa-gray); font-size:11.5px; text-decoration:underline; margin-right:8px;">Источник</a>`).join('');
+
+    return `
+      <article class="event-item ${cls}">
+        <div class="ev-top">
+          <div>
+            <div class="ev-title">${escHtml(e.title)}</div>
+            <div class="ev-sub">${escHtml((e.published_at || '').slice(0, 16).replace('T', ' '))} UTC · ${escHtml(e.source)} · СМИ в кластере: ${e.sources_count || 1} (C_src=${Number(e.c_src || 1).toFixed(2)}) ${urlsHtml}</div>
+          </div>
+          <span class="badge ${badgeCls} num">${fmtSigned(e.impact, 1)} · ${toneStr}</span>
+        </div>
+        <p class="ev-expl"><strong>Объяснение:</strong> ${escHtml(e.explanation)}</p>
+        <div class="ev-bottom">
+          <div class="tag-row">${deptsHtml || '<span class="tag-cat">Без привязки к службам</span>'}</div>
+          <div class="tag-row">${catsHtml}</div>
+        </div>
+      </article>`;
+  }
+
+  function renderFeed() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const dept = document.getElementById('deptSelect').value;
+    const cat = document.getElementById('catSelect').value;
+    const tone = document.getElementById('toneSelect').value;
+
+    const filtered = state.events.filter(e => {
+      if (dept && !(e.departments || []).includes(dept)) return false;
+      if (cat && Number((e.categories || {})[cat] || 0) < 1) return false;
+      if (tone && e.tone !== tone) return false;
+      if (q && !(e.title + ' ' + e.explanation + ' ' + e.source).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    document.getElementById('feedCountBadge').textContent = String(filtered.length);
+    document.getElementById('feedContainer').innerHTML =
+      filtered.slice(0, 120).map(renderEventCard).join('') ||
+      '<div class="card" style="text-align:center; color:var(--aa-gray);">По выбранным фильтрам событий не найдено.</div>';
+  }
+
+  function renderMetaMetrics(meta) {
+    state.meta = meta;
+    const select = document.getElementById('deptSelect');
+    select.innerHTML = '<option value="">Все 18 подразделений</option>' +
+      (meta.departments || []).map(d => {
+        state.deptMap[d.id] = d.name.split('(')[0].trim();
+        return `<option value="${escHtml(d.id)}">${escHtml(d.name)}</option>`;
+      }).join('');
+
+    const mr = meta.metrics_report || {};
+    document.getElementById('metricsModelVer').textContent = (mr.model_version || 'contour1-v1') + ' · N_test=' + (mr.golden_count || 0);
+    const tf = mr.tfidf_baseline || {};
+    const pm = mr.contour1_pure_ml || {};
+    const c1 = mr.contour1 || {};
+
+    const rows = [
+      ['Фильтр шума: F1', '≥ 0.90', tf.noise_filter?.f1, pm.noise_filter?.f1, c1.noise_filter?.f1],
+      ['Фильтр шума: FPR (ложные)', '< 0.05', tf.noise_filter?.fpr, pm.noise_filter?.fpr, c1.noise_filter?.fpr],
+      ['Фильтр шума: ROC-AUC', 'Макс.', tf.noise_filter?.roc_auc, pm.noise_filter?.roc_auc, c1.noise_filter?.roc_auc],
+      ['Тональность: Macro-F1', '≥ 0.85', tf.tone?.macro_f1, pm.tone?.macro_f1, c1.tone?.macro_f1],
+      ['Сила влияния (-5..+5): MAE', '≤ 0.75', tf.impact?.mae, pm.impact?.mae, c1.impact?.mae],
+      ['Сила на релевантных: Spearman', '≥ 0.85', tf.impact_relevant_only?.spearman, pm.impact_relevant_only?.spearman, c1.impact_relevant_only?.spearman],
+      ['5 категорий риска: MAE (0..5)', 'Мин.', tf.categories?.mae_avg, pm.categories?.mae_avg, c1.categories?.mae_avg],
+      ['18 подразделений: Micro-F1', '≥ 0.80', tf.departments?.micro_f1, pm.departments?.micro_f1, c1.departments?.micro_f1],
+      ['Задержка батча, мс/новость (CPU)', '< 100 мс', tf.latency_ms_per_item, '—', c1.latency_ms_per_item],
+    ];
+    document.getElementById('metricsTbody').innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${escHtml(r[0])}</strong></td>
+        <td class="num">${escHtml(r[1])}</td>
+        <td class="num">${r[2] != null ? escHtml(r[2]) : '—'}</td>
+        <td class="num">${r[3] != null ? escHtml(r[3]) : '—'}</td>
+        <td class="num"><strong>${r[4] != null ? escHtml(r[4]) : '—'}</strong></td>
+      </tr>
+    `).join('');
+  }
+
+  async function loadDashboard() {
+    try {
+      const [health, idx, events] = await Promise.all([
+        apiJson('/api/health'),
+        apiJson(`/api/index?days=${state.days}&offline=${state.offline}`),
+        apiJson(`/api/events?days=${state.days}&limit=300`),
+      ]);
+      state.events = events.items || [];
+      renderSummary(idx, events, health);
+      renderFeed();
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  const PRESETS = {
+    sport: {
+      title: 'Сборная КР выиграла золото на чемпионате Азии по борьбе',
+      text: 'Спортсмен завоевал золотую медаль на международном турнире в Бишкеке.',
+      source: 'jury_sport',
+    },
+    usd: {
+      title: 'Курс доллара в Кыргызстане вырос на 2 процента',
+      text: 'Официальный курс доллара США к сому укрепился на фоне внешнего спроса.',
+      source: 'jury_fx',
+    },
+    power: {
+      title: 'В Таласской области введены веерные отключения электроэнергии',
+      text: 'Из-за дефицита мощности в энергосистеме вводятся графики ограничений электроснабжения.',
+      source: 'jury_energy',
+    },
+    quake: {
+      title: 'В Таласской области зафиксировано землетрясение магнитудой 5.2',
+      text: 'Сейсмостанция зарегистрировала подземные толчки вблизи горных районов Таласской области.',
+      source: 'jury_seismic',
+    },
+  };
+
+  document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+    const p = PRESETS[btn.dataset.preset];
+    if (!p) return;
+    document.getElementById('evalTitle').value = p.title;
+    document.getElementById('evalText').value = p.text;
+    document.getElementById('evalSource').value = p.source;
+  }));
+
+  document.getElementById('evalSubmitBtn').addEventListener('click', async () => {
+    const title = document.getElementById('evalTitle').value.trim();
+    const text = document.getElementById('evalText').value.trim() || title;
+    const source = document.getElementById('evalSource').value.trim() || 'manual';
+    if (!title) return;
+    const box = document.getElementById('evalResultBox');
+    box.innerHTML = '<div style="color:var(--aa-gray);">Выполняется оценка Контура 1...</div>';
+    try {
+      const res = await apiJson('/api/evaluate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, text, source, use_llm: !state.offline, simulate_index: true }),
+      });
+      document.getElementById('evalLatencyBadge').textContent = res.latency_ms + ' мс';
+      const simHtml = res.index_before != null
+        ? `<div class="guard-note" style="margin-bottom:10px;">Симуляция единого индекса: <strong class="num">${fmtSigned(res.index_before, 2)} → ${fmtSigned(res.index_after, 2)}</strong> (сдвиг <strong class="num">${fmtSigned(res.index_delta, 3)}</strong>)</div>`
+        : '';
+      box.innerHTML = simHtml + renderEventCard(res.event);
+    } catch (err) {
+      box.innerHTML = `<div class="badge badge-avariya">Ошибка: ${escHtml(err.message)}</div>`;
+    }
+  });
+
+  document.getElementById('batchFileInput').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const box = document.getElementById('batchResultBox');
+    box.innerHTML = '<div style="color:var(--aa-gray);">Идёт пакетный скоринг файла...</div>';
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await apiJson('/api/evaluate/batch', { method: 'POST', body: fd });
+      state.lastBatchResult = res;
+      const s = res.summary;
+      box.innerHTML = `
+        <div class="index-stats" style="margin-top:0; padding-top:0; border-top:0; margin-bottom:10px;">
+          <div class="stat-mini"><span>Всего / Релевантных</span><strong class="num">${s.total} / ${s.relevant_count}</strong></div>
+          <div class="stat-mini"><span>Отсеяно шума / Критич.</span><strong class="num">${s.noise_count} / ${s.critical_count}</strong></div>
+        </div>
+        <button type="button" class="btn-secondary" id="downloadBatchBtn">Скачать результат JSON</button>
+        <div style="margin-top:10px; max-height:240px; overflow:auto;">
+          ${(res.items || []).slice(0, 15).map(renderEventCard).join('')}
+        </div>`;
+      document.getElementById('downloadBatchBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.lastBatchResult, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'batch_evaluation.json';
+        a.click();
+      });
+    } catch (err) {
+      box.innerHTML = `<div class="badge badge-avariya">Ошибка пакета: ${escHtml(err.message)}</div>`;
+    }
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('refreshBtn');
+    btn.disabled = true;
+    btn.textContent = 'Обновление...';
+    try {
+      await apiJson(`/api/refresh?offline=${state.offline}`, { method: 'POST' });
+      await loadDashboard();
+    } catch (err) {
+      console.error(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Обновить данные';
+    }
+  });
+
+  ['searchInput', 'deptSelect', 'catSelect', 'toneSelect'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderFeed);
+    document.getElementById(id).addEventListener('change', renderFeed);
+  });
+
+  (async function init() {
+    try {
+      const meta = await apiJson('/api/meta');
+      renderMetaMetrics(meta);
+    } catch (err) {
+      console.error(err);
+    }
+    await loadDashboard();
+  })();
+</script>
+</body>
+</html>
