@@ -468,74 +468,11 @@
     .tag-cat.mid { background: var(--aa-yellow-soft); color: var(--aa-black); }
     .tag-cat.pos { background: rgba(0, 148, 141, 0.12); color: var(--aa-norma); }
 
-    /* ================= TAB 3: SANDBOX & METRICS ================= */
-    .sandbox-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .btn-primary {
-      height: 40px;
-      padding: 0 18px;
-      border-radius: 10px;
-      border: 0;
-      background: var(--aa-yellow);
-      color: var(--aa-black);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 8px;
-      border: 1px solid var(--aa-border-strong);
-      background: var(--aa-white);
-      color: var(--aa-black);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .btn-secondary:hover { border-color: var(--aa-orange); }
-    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
-    .metrics-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 8px;
-    }
-    .metrics-table th, .metrics-table td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--aa-border);
-    }
-    .metrics-table th {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--aa-gray);
-      background: var(--aa-bg);
-    }
-    .upload-box {
-      border: 1px dashed var(--aa-gray-light);
-      border-radius: 10px;
-      padding: 14px;
-      background: var(--aa-bg);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
     .ev-title, .ev-expl, .ev-sub, .wf-row span { overflow-wrap: anywhere; }
 
     @media (max-width: 1120px) {
       .macro-strip { grid-template-columns: repeat(2, 1fr); }
-      .summary-grid, .sandbox-grid { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
       .filters-bar { grid-template-columns: 1fr 1fr; }
     }
 
@@ -654,31 +591,6 @@
         align-items: flex-start;
         gap: 8px;
       }
-      .preset-row {
-        gap: 6px;
-      }
-      .btn-secondary {
-        height: auto;
-        min-height: 36px;
-        padding: 6px 12px;
-        text-align: left;
-      }
-      #evalSource {
-        max-width: 100% !important;
-      }
-      #evalSubmitBtn {
-        width: 100%;
-      }
-      #batchFileInput {
-        width: 100%;
-        max-width: 100%;
-      }
-      .metrics-table {
-        font-size: 12px;
-      }
-      .metrics-table th, .metrics-table td {
-        padding: 8px 8px;
-      }
     }
 
     @media (max-width: 520px) {
@@ -756,10 +668,6 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         Лента событий
         <span class="tab-count" id="feedCountBadge">0</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="sandbox" role="tab">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-        Песочница жюри и метрики ML
       </button>
     </nav>
     <div class="tab-meta">
@@ -891,81 +799,6 @@
     <div id="feedContainer"></div>
   </section>
 
-  <!-- ============ TAB 3: JURY SANDBOX & ML METRICS ============ -->
-  <section class="tab-panel" id="panel-sandbox">
-    <div class="sector-rail">
-      <span><span class="plus">+</span> СЕКТОР 03-1 · ПЕСОЧНИЦА ЖЮРИ И ВАЛИДАЦИЯ КОНТУРА 1</span>
-      <span>АВТОНОМНЫЙ CPU-СКОРИНГ НЕВИДЕННЫХ НОВОСТЕЙ + ЧЕСТНЫЕ МЕТРИКИ GOLDEN TEST</span>
-      <span><span class="plus">+</span> КОНТУР 1 CPU</span>
-    </div>
-
-    <div class="sandbox-grid">
-      <div class="card">
-        <div class="card-kicker">
-          <span>Проверка произвольной новости (POST /api/evaluate)</span>
-          <span class="num" id="evalLatencyBadge">CPU</span>
-        </div>
-
-        <div class="preset-row">
-          <button type="button" class="btn-secondary preset-btn" data-preset="sport">Омоним: золото в борьбе</button>
-          <button type="button" class="btn-secondary preset-btn" data-preset="usd">Курс USD +2%</button>
-          <button type="button" class="btn-secondary preset-btn" data-preset="power">Веерные отключения (Талас)</button>
-          <button type="button" class="btn-secondary preset-btn" data-preset="quake">Землетрясение M5.2 (Талас)</button>
-        </div>
-
-        <div style="display:grid; gap:10px;">
-          <input type="text" class="input-ctrl" id="evalTitle" placeholder="Заголовок новости..." />
-          <textarea class="textarea-ctrl" id="evalText" placeholder="Полный текст или лид новости..."></textarea>
-          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <input type="text" class="input-ctrl" id="evalSource" value="jury_test" style="max-width:200px;" placeholder="Источник" />
-            <button type="button" class="btn-primary" id="evalSubmitBtn">Оценить и симулировать индекс</button>
-          </div>
-        </div>
-
-        <div id="evalResultBox" style="margin-top:14px;"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-kicker">
-          <span>Пакетный экзамен (POST /api/evaluate/batch)</span>
-          <span>JSON / CSV</span>
-        </div>
-        <div class="upload-box">
-          <div>
-            <div style="font-weight:600; font-size:13px;">Загрузите файл новостей жюри (.csv или .json)</div>
-            <div style="font-size:12px; color:var(--aa-gray);">CSV с колонками title, text, source, published_at</div>
-          </div>
-          <input type="file" id="batchFileInput" accept=".csv,.json,.jsonl" />
-        </div>
-        <div id="batchResultBox" style="margin-top:14px;"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-kicker">
-        <span>Честные метрики качества ML (Golden Set: 57 экспертно проверенных новостей)</span>
-        <span class="num" id="metricsModelVer">...</span>
-      </div>
-      <p style="font-size:12.5px; color:var(--aa-gray); margin-bottom:10px;">
-        Контур 1 (гибрид multilingual-e5-small + TF-IDF word/char + 23 косинуса к Приложениям 1–2 + 20 доменных признаков) обучен на 1 278 строках (5-fold GroupKFold) и проверен на непересекающейся выборке без подгонки.
-      </p>
-      <div style="overflow-x:auto;">
-        <table class="metrics-table" id="metricsTable">
-          <thead>
-            <tr>
-              <th>Задача / KPI</th>
-              <th>Цель</th>
-              <th>TF-IDF Baseline</th>
-              <th>Контур 1 (Чистый ML)</th>
-              <th>Контур 1 + Guardrails</th>
-            </tr>
-          </thead>
-          <tbody id="metricsTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <script>
@@ -975,7 +808,6 @@
     events: [],
     meta: null,
     deptMap: {},
-    lastBatchResult: null,
   };
 
   function escHtml(s) {
@@ -1267,33 +1099,6 @@
         state.deptMap[d.id] = d.name.split('(')[0].trim();
         return `<option value="${escHtml(d.id)}">${escHtml(d.name)}</option>`;
       }).join('');
-
-    const mr = meta.metrics_report || {};
-    document.getElementById('metricsModelVer').textContent = (mr.model_version || 'contour1-v1') + ' · N_test=' + (mr.golden_count || 0);
-    const tf = mr.tfidf_baseline || {};
-    const pm = mr.contour1_pure_ml || {};
-    const c1 = mr.contour1 || {};
-
-    const rows = [
-      ['Фильтр шума: F1', '≥ 0.90', tf.noise_filter?.f1, pm.noise_filter?.f1, c1.noise_filter?.f1],
-      ['Фильтр шума: FPR (ложные)', '< 0.05', tf.noise_filter?.fpr, pm.noise_filter?.fpr, c1.noise_filter?.fpr],
-      ['Фильтр шума: ROC-AUC', 'Макс.', tf.noise_filter?.roc_auc, pm.noise_filter?.roc_auc, c1.noise_filter?.roc_auc],
-      ['Тональность: Macro-F1', '≥ 0.85', tf.tone?.macro_f1, pm.tone?.macro_f1, c1.tone?.macro_f1],
-      ['Сила влияния (-5..+5): MAE', '≤ 0.75', tf.impact?.mae, pm.impact?.mae, c1.impact?.mae],
-      ['Сила на релевантных: Spearman', '≥ 0.85', tf.impact_relevant_only?.spearman, pm.impact_relevant_only?.spearman, c1.impact_relevant_only?.spearman],
-      ['5 категорий риска: MAE (0..5)', 'Мин.', tf.categories?.mae_avg, pm.categories?.mae_avg, c1.categories?.mae_avg],
-      ['18 подразделений: Micro-F1', '≥ 0.80', tf.departments?.micro_f1, pm.departments?.micro_f1, c1.departments?.micro_f1],
-      ['Задержка батча, мс/новость (CPU)', '< 100 мс', tf.latency_ms_per_item, '—', c1.latency_ms_per_item],
-    ];
-    document.getElementById('metricsTbody').innerHTML = rows.map(r => `
-      <tr>
-        <td><strong>${escHtml(r[0])}</strong></td>
-        <td class="num">${escHtml(r[1])}</td>
-        <td class="num">${r[2] != null ? escHtml(r[2]) : '—'}</td>
-        <td class="num">${r[3] != null ? escHtml(r[3]) : '—'}</td>
-        <td class="num"><strong>${r[4] != null ? escHtml(r[4]) : '—'}</strong></td>
-      </tr>
-    `).join('');
   }
 
   async function loadDashboard() {
@@ -1310,92 +1115,6 @@
       console.error(err);
     }
   }
-
-  const PRESETS = {
-    sport: {
-      title: 'Сборная КР выиграла золото на чемпионате Азии по борьбе',
-      text: 'Спортсмен завоевал золотую медаль на международном турнире в Бишкеке.',
-      source: 'jury_sport',
-    },
-    usd: {
-      title: 'Курс доллара в Кыргызстане вырос на 2 процента',
-      text: 'Официальный курс доллара США к сому укрепился на фоне внешнего спроса.',
-      source: 'jury_fx',
-    },
-    power: {
-      title: 'В Таласской области введены веерные отключения электроэнергии',
-      text: 'Из-за дефицита мощности в энергосистеме вводятся графики ограничений электроснабжения.',
-      source: 'jury_energy',
-    },
-    quake: {
-      title: 'В Таласской области зафиксировано землетрясение магнитудой 5.2',
-      text: 'Сейсмостанция зарегистрировала подземные толчки вблизи горных районов Таласской области.',
-      source: 'jury_seismic',
-    },
-  };
-
-  document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
-    const p = PRESETS[btn.dataset.preset];
-    if (!p) return;
-    document.getElementById('evalTitle').value = p.title;
-    document.getElementById('evalText').value = p.text;
-    document.getElementById('evalSource').value = p.source;
-  }));
-
-  document.getElementById('evalSubmitBtn').addEventListener('click', async () => {
-    const title = document.getElementById('evalTitle').value.trim();
-    const text = document.getElementById('evalText').value.trim() || title;
-    const source = document.getElementById('evalSource').value.trim() || 'manual';
-    if (!title) return;
-    const box = document.getElementById('evalResultBox');
-    box.innerHTML = '<div style="color:var(--aa-gray);">Выполняется оценка Контура 1...</div>';
-    try {
-      const res = await apiJson('/api/evaluate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, text, source, use_llm: !state.offline, simulate_index: true }),
-      });
-      document.getElementById('evalLatencyBadge').textContent = res.latency_ms + ' мс';
-      const simHtml = res.index_before != null
-        ? `<div class="guard-note" style="margin-bottom:10px;">Симуляция единого индекса: <strong class="num">${fmtSigned(res.index_before, 2)} → ${fmtSigned(res.index_after, 2)}</strong> (сдвиг <strong class="num">${fmtSigned(res.index_delta, 3)}</strong>)</div>`
-        : '';
-      box.innerHTML = simHtml + renderEventCard(res.event);
-    } catch (err) {
-      box.innerHTML = `<div class="badge badge-avariya">Ошибка: ${escHtml(err.message)}</div>`;
-    }
-  });
-
-  document.getElementById('batchFileInput').addEventListener('change', async (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const box = document.getElementById('batchResultBox');
-    box.innerHTML = '<div style="color:var(--aa-gray);">Идёт пакетный скоринг файла...</div>';
-    try {
-      const fd = new FormData();
-      fd.append('file', file);
-      const res = await apiJson('/api/evaluate/batch', { method: 'POST', body: fd });
-      state.lastBatchResult = res;
-      const s = res.summary;
-      box.innerHTML = `
-        <div class="index-stats" style="margin-top:0; padding-top:0; border-top:0; margin-bottom:10px;">
-          <div class="stat-mini"><span>Всего / Релевантных</span><strong class="num">${s.total} / ${s.relevant_count}</strong></div>
-          <div class="stat-mini"><span>Отсеяно шума / Критич.</span><strong class="num">${s.noise_count} / ${s.critical_count}</strong></div>
-        </div>
-        <button type="button" class="btn-secondary" id="downloadBatchBtn">Скачать результат JSON</button>
-        <div style="margin-top:10px; max-height:240px; overflow:auto;">
-          ${(res.items || []).slice(0, 15).map(renderEventCard).join('')}
-        </div>`;
-      document.getElementById('downloadBatchBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state.lastBatchResult, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'batch_evaluation.json';
-        a.click();
-      });
-    } catch (err) {
-      box.innerHTML = `<div class="badge badge-avariya">Ошибка пакета: ${escHtml(err.message)}</div>`;
-    }
-  });
 
   document.getElementById('refreshBtn').addEventListener('click', async () => {
     const btn = document.getElementById('refreshBtn');
