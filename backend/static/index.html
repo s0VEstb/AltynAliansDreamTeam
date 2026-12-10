@@ -978,10 +978,13 @@
     renderHistorySvg(indexData.history || []);
 
     const factors = indexData.top_factors || [];
-    const maxAbs = Math.max(0.05, ...factors.map(f => Math.abs(f.contribution)), Math.abs(indexData.other_factors_sum || 0));
+    const shownFactors = factors.slice(0, 6);
+    const hiddenSum = factors.slice(6).reduce((acc, f) => acc + Number(f.contribution || 0), 0);
+    const otherDisplay = Number(indexData.other_factors_sum || 0) + hiddenSum;
+    const maxAbs = Math.max(0.05, ...shownFactors.map(f => Math.abs(f.contribution)), Math.abs(otherDisplay));
     const wfHtml = [
       `<div class="card-kicker" style="margin-bottom:4px;"><span>Из чего сложился индекс (точный аддитивный вклад)</span><span>Новости 65% + Макро 35%</span></div>`,
-      ...factors.slice(0, 6).map(f => {
+      ...shownFactors.map(f => {
         const w = Math.min(100, Math.round((Math.abs(f.contribution) / maxAbs) * 100));
         const fill = f.contribution >= 0 ? 'wf-fill-pos' : 'wf-fill-neg';
         const valCls = f.contribution >= 0 ? 'c-norma' : 'c-avariya';
@@ -994,8 +997,8 @@
       }),
       `<div class="wf-row">
         <span>Прочие события и остаток декомпозиции</span>
-        <div class="wf-track"><div class="wf-fill-muted" style="width:${Math.min(100, Math.round((Math.abs(indexData.other_factors_sum || 0) / maxAbs) * 100))}%;"></div></div>
-        <span class="wf-val num">${fmtSigned(indexData.other_factors_sum || 0, 3)}</span>
+        <div class="wf-track"><div class="wf-fill-muted" style="width:${Math.min(100, Math.round((Math.abs(otherDisplay) / maxAbs) * 100))}%;"></div></div>
+        <span class="wf-val num">${fmtSigned(otherDisplay, 3)}</span>
       </div>`,
       `<div class="wf-row total">
         <span>Итоговый индекс внешней среды I(t)</span>
